@@ -1,0 +1,197 @@
+CTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator App</title>
+    
+    <!-- ส่วนที่ 1: เชื่อมต่อกับไฟล์ manifest.json (สำหรับทำเป็นแอป) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e1e1e">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* หน้าจอเลือกภาษา (กฎเหล็กข้อ 3) */
+        #lang-screen {
+            position: absolute;
+            background-color: #1e1e1e;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        #lang-screen h1 { margin-bottom: 20px; color: #00d2ff; }
+        .lang-btn {
+            background-color: #333;
+            color: white;
+            border: 2px solid #555;
+            padding: 15px 40px;
+            margin: 10px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .lang-btn:hover { background-color: #555; border-color: #00d2ff; }
+
+        /* หน้าจอเครื่องคิดเลข */
+        #calc-screen {
+            display: none; /* ซ่อนไว้ก่อนจนกว่าจะเลือกภาษา */
+            width: 100%;
+            max-width: 400px;
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .display {
+            width: 100%;
+            height: 80px;
+            background-color: #000;
+            color: #00ffcc;
+            font-size: 40px;
+            text-align: right;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #333;
+            color: white;
+            transition: 0.1s;
+        }
+        button:active { transform: scale(0.95); }
+        
+        .btn-op { background-color: #ff9800; color: black; font-weight: bold; }
+        .btn-eq { background-color: #00d2ff; color: black; font-weight: bold; grid-column: span 2; }
+        .btn-clear { background-color: #f44336; }
+        
+    </style>
+</head>
+<body>
+
+    <!-- 1. หน้าจอเลือกภาษา -->
+    <div id="lang-screen">
+        <h1>Select Language / เลือกภาษา</h1>
+        <button class="lang-btn" onclick="startApp('th')">🇹🇭 ภาษาไทย</button>
+        <button class="lang-btn" onclick="startApp('en')">🇬🇧 English</button>
+    </div>
+
+    <!-- 2. หน้าจอเครื่องคิดเลข -->
+    <div id="calc-screen">
+        <input type="text" id="display" class="display" readonly>
+        
+        <div class="buttons">
+            <button class="btn-clear" id="btn-c" onclick="clearDisplay()">C</button>
+            <button class="btn-op" onclick="appendValue('/')">÷</button>
+            <button class="btn-op" onclick="appendValue('*')">×</button>
+            <button class="btn-op" onclick="deleteLast()">⌫</button>
+            
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button class="btn-op" onclick="appendValue('-')">-</button>
+            
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button class="btn-op" onclick="appendValue('+')">+</button>
+            
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button class="btn-eq" onclick="calculate()" id="btn-eq">=</button>
+            
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+        </div>
+    </div>
+
+    <!-- 3. ส่วนของ JavaScript (สมองกล) -->
+    <script>
+        let currentInput = "";
+        const display = document.getElementById("display");
+
+        // ฟังก์ชันเริ่มแอปหลังเลือกภาษา
+        function startApp(lang) {
+            document.getElementById("lang-screen").style.display = "none";
+            document.getElementById("calc-screen").style.display = "block";
+
+            // เปลี่ยนข้อความปุ่มตามภาษา
+            if (lang === 'th') {
+                document.getElementById("btn-c").innerText = "ล้าง";
+                document.getElementById("btn-eq").innerText = "เท่ากับ";
+            } else {
+                document.getElementById("btn-c").innerText = "C";
+                document.getElementById("btn-eq").innerText = "=";
+            }
+        }
+
+        function appendValue(val) {
+            currentInput += val;
+            display.value = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = "";
+            display.value = "";
+        }
+
+        function deleteLast() {
+            currentInput = currentInput.slice(0, -1);
+            display.value = currentInput;
+        }
+
+        function calculate() {
+            try {
+                if (currentInput === "") return;
+                let result = eval(currentInput);
+                display.value = result;
+                currentInput = result.toString();
+            } catch (error) {
+                display.value = "Error";
+                currentInput = "";
+            }
+        }
+
+        // --- ส่วนที่ 2: ลงทะเบียน Service Worker (สำหรับทำเป็นแอปออฟไลน์) ---
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(function(registration) {
+                console.log('Service Worker registered successfully');
+            }).catch(function(error) {
+                console.log('Service Worker registration failed:', error);
+            });
+        }
+    </script>
+
+</body>
+</html>
+

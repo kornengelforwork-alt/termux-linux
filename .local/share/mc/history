@@ -1,0 +1,103 @@
+[inp:fishlink_cmd: Shell link to machine ]
+0=
+
+[:select_cmd: Select ]
+0=
+
+[input-def]
+0=*w3.py
+1=*
+
+[input2]
+0=storage/emulated/0
+1=/data/data/com.termux/files/home/.cache/
+2=/data/data/com.termux/files/home/
+3=/sdcard
+4=
+5=/data/data/com.termux/files/home/downloads/
+
+[inpmc.fm.mkdir]
+0=mytask
+1=klol
+
+[inpmc.fm.view-file]
+0=gy.txt
+
+[cmdline]
+0=6
+1=q
+2=5
+3=2
+4=3
+5=Aa
+6=4
+7=44
+8=c-r
+9=rm
+10=remove
+11=0
+12=cd mnt
+13=cd sdcard
+14=cd ~
+15=cd ~/storage/downloads
+16=
+
+[Dir Hist New Right Panel]
+0=/data/data/com.termux/files/home/downloads/Microsoft Windows 3.0 Pre-Release 0.1 (5.25)-1.7z/u7z://
+1=/data/data/com.termux/files/home/downloads/Microsoft Windows 3.0 Pre-Release 0.1 (5.25)-1.7z/u7z://Microsoft Windows 3.0 Pre-Release 0.1 (5.25)
+2=/data/data/com.termux/files/home/.config
+3=/data/data/com.termux/files/home/storage/dcim
+4=/data/data/com.termux/files/home/storage/dcim/Camera
+5=/data/data/com.termux/files/home/storage/shared
+6=/data/data/com.termux/files/home/storage/shared/Android
+7=/data/data/com.termux/files/home/storage/shared/Android/data
+8=/data/data/com.termux/files/home/.local
+9=/data/data/com.termux/files/home/storage/shared/Kornengel ไปทัศนศึกษา/ป.3
+10=/data/data/com.termux/files/home/storage/shared/Kornengel ไปทัศนศึกษา
+11=/data/data/com.termux/files/home/downloads
+12=/sdcard/Download
+13=/
+14=/storage
+15=/storage/emulated
+16=/data/data/com.termux/files/usr
+17=/data/data/com.termux/files/usr/bin
+18=/data/data/com.termux/files
+19=/data/data/com.termux/files/home/storage
+20=/data/data/com.termux/files/home
+
+[Dir Hist New Left Panel]
+0=/data/data/com.termux/files/home/.cache/mc
+1=/data/data/com.termux/files/home/.config
+2=/data/data/com.termux/files/home/.cache
+3=/data/data/com.termux/files/home/downloads
+4=/data/data/com.termux/files/home/.config/mc
+5=/data/data/com.termux/files/home/mytask
+6=/sdcard/Download/x11-repo_8.4-1_all.deb/deb://
+7=/sdcard/Download/tigervnc_1.16.2-1_arm.deb/deb://
+8=/sdcard/Download
+9=/sdcard/Download/apt_1.4.10-3_arm.deb/deb://
+10=/data/data/com.termux/files/home/__pycache__
+11=/sdcard/Download/games
+12=/cpefs
+13=/lib
+14=/mnt
+15=/mnt/sdcard
+16=/
+17=/dev
+18=/data/data/com.termux/files/usr/bin
+19=/data/data/com.termux/files/home/.npm
+20=/data/data/com.termux/files/home/.npm/_cacache
+21=/data/data/com.termux/files/home/.npm/_cacache/content-v2
+22=/data/data/com.termux/files/usr
+23=/data/data/com.termux/files/usr/lib
+24=/data/data/com.termux/files/usr/lib/apt
+25=/data/data/com.termux/files/usr/lib/apt/methods
+26=/data/data/com.termux/files/usr/lib/bash
+27=/data/data/com.termux/files
+28=/data/data/com.termux/files/home/.ssh
+29=/data/data/com.termux/files/home/alpine-in-termux
+30=/data/data/com.termux/files/home/storage
+31=/data/data/com.termux/files/home/storage/downloads
+32=/data/data/com.termux/files/home/storage/downloads/apt_1.4.10-3_arm.deb/deb://
+33=/data/data/com.termux/files/home
+34=/data/data/com.termux/files/home/.git
