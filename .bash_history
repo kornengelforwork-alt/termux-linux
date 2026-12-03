@@ -1,5 +1,4 @@
 i
-i
 logout
 termux-setup-storage
 tar -xzf /storage/emulated/0/Download/final_termux_backup.tar.gz -C /data/data/com.termux/files
@@ -498,3 +497,4 @@ sswm.m
 sswap
 ก
 m4
+6

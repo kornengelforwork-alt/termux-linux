@@ -24,22 +24,22 @@
 0=gy.txt
 
 [cmdline]
-0=6
-1=q
-2=5
-3=2
-4=3
-5=Aa
-6=4
-7=44
-8=c-r
-9=rm
-10=remove
-11=0
-12=cd mnt
-13=cd sdcard
-14=cd ~
-15=cd ~/storage/downloads
+0=q
+1=5
+2=2
+3=3
+4=Aa
+5=4
+6=44
+7=c-r
+8=rm
+9=remove
+10=0
+11=cd mnt
+12=cd sdcard
+13=cd ~
+14=cd ~/storage/downloads
+15=6
 16=
 
 [Dir Hist New Right Panel]
@@ -99,5 +99,5 @@
 30=/data/data/com.termux/files/home/storage
 31=/data/data/com.termux/files/home/storage/downloads
 32=/data/data/com.termux/files/home/storage/downloads/apt_1.4.10-3_arm.deb/deb://
-33=/data/data/com.termux/files/home
-34=/data/data/com.termux/files/home/.git
+33=/data/data/com.termux/files/home/.git
+34=/data/data/com.termux/files/home
