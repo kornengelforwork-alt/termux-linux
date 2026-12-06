@@ -3,135 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J7 Developer Portal</title>
-    
+    <title>Kornengel Hub</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body {
             background-color: #121212;
             color: #ffffff;
-            font-family: sans-serif;
-            text-align: center;
-            padding-top: 30px;
-            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
         }
-        #main-screen { display: none; }
-        h1 { color: #00d2ff; }
-        p { color: #aaaaaa; }
+        
+        /* หน้าจอเลือกภาษา */
+        #lang-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #1e1e1e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        #lang-screen h1 { margin-bottom: 20px; color: #00d2ff; }
+        .lang-btn {
+            background-color: #333; color: white; border: 2px solid #555;
+            padding: 15px 40px; margin: 10px; border-radius: 10px;
+            font-size: 18px; cursor: pointer; transition: 0.3s;
+        }
+        .lang-btn:hover { background-color: #555; border-color: #00d2ff; }
+
+        /* หน้าจอหลัก */
+        #main-screen {
+            display: none;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 { color: #00d2ff; margin-bottom: 10px; }
+        p.subtitle { color: #aaaaaa; margin-bottom: 30px; }
         
         .btn {
-            background-color: #333;
-            color: white;
-            padding: 12px 20px;
-            border: 1px solid #555;
-            border-radius: 8px;
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 12px;
             font-size: 16px;
-            cursor: pointer;
-            margin: 8px;
+            font-weight: bold;
             text-decoration: none;
-            display: inline-block;
-            width: 80%;
-            max-width: 350px;
-            transition: 0.3s;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-github {
+            background-color: #8a2be2;
+            color: white;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .btn-download {
+            background-color: #2e7d32;
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+            animation: pulse 2s infinite;
         }
 
-        .btn:hover { background-color: #555; }
-        
-        /* ปุ่มสำหรับ Gift Hub */
-        .btn-hub {
-            background-color: #8a2be2;
-            border: none;
-            font-weight: bold;
-            padding: 15px 20px;
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
         }
-        .btn-hub:hover { background-color: #9b4dca; }
-        
-        /* ปุ่มดาวน์โหลดจาก Google Drive */
-        .btn-drive {
-            background-color: #1e88e5;
-            border: none;
-        }
-        .btn-drive:hover { background-color: #42a5f5; }
-        
-        /* ปุ่มเลือกภาษา */
-        .lang-btn { background-color: #333; }
-        .lang-btn:hover { background-color: #555; }
+
+        .footer { margin-top: 30px; font-size: 12px; color: #666; }
     </style>
 </head>
 <body>
 
-    <!-- หน้าจอเลือกภาษา (บังคับก่อนเข้าใช้งาน) -->
-    <div id="language-screen">
+    <!-- หน้าจอเลือกภาษา -->
+    <div id="lang-screen">
         <h1>Select Language / เลือกภาษา</h1>
-        <button class="btn lang-btn" onclick="setLanguage('th')">🇹🇭 ภาษาไทย</button>
-        <button class="btn lang-btn" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button class="lang-btn" onclick="startApp('th')">🇹🇭 ภาษาไทย</button>
+        <button class="lang-btn" onclick="startApp('en')">🇬🇧 English</button>
     </div>
 
     <!-- หน้าจอหลัก -->
     <div id="main-screen">
-        <h1 id="welcome-text">ยินดีต้อนรับสู่ J7 Portal!</h1>
-        <p id="sub-text">เลือกโปรเจกต์หรือไฟล์ที่คุณต้องการ</p>
+        <h1 id="title">ยินดีต้อนรับสู่ Kornengel Hub</h1>
+        <p class="subtitle" id="subtitle">ศูนย์รวมโปรเจกต์และแอปพลิเคชัน</p>
         
-        <!-- ปุ่ม Gift Hub -->
-        <a href="https://github.com/kornengelforwork-alt/termux-linux" target="_blank" class="btn btn-hub" id="hub-btn">
-            🚀 เข้าสู่ Gift Hub
+        <!-- ปุ่มดาวน์โหลดแอป (MediaFire) -->
+        <a href="https://www.mediafire.com/file/vk0e5xux9lh18n7/all_app.zip/file" target="_blank" class="btn btn-download" id="btn-download">
+            ดาวน์โหลดแอปที่จำเป็นกดที่นี่ (ปลอดภัย 100% ได้รับการรับประกัน)
         </a>
         
-        <br><hr style="border-color: #333; width: 80%; margin: 20px auto;"><br>
+        <!-- ปุ่มไปที่ GitHub -->
+        <a href="https://github.com/kornengelforwork-alt/termux-linux" target="_blank" class="btn btn-github" id="btn-github">
+            🚀 เข้าสู่ Gift Hub (GitHub)
+        </a>
 
-        <!-- ปุ่มดาวน์โหลด Google Drive -->
-        <a href="https://drive.google.com/file/d/1KlnQFwTSEMnoaB0HhOp_TmLSagA2VZ8D/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl1">📥 ดาวน์โหลดไฟล์ 1</a>
-        
-        <a href="https://drive.google.com/file/d/1MvXOJuHgsKHgt7QMAUUROxzzczTnaI42/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl2">📥 ดาวน์โหลดไฟล์ 2</a>
-        
-        <a href="https://drive.google.com/file/d/1CqNH-qCDRNNWOYH6HljQNo9RqJkSQh7W/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl3">📥 ดาวน์โหลดไฟล์ 3</a>
-        
-        <a href="https://drive.google.com/file/d/1YGXA2NFcV8pm3Y9bdk9nZqTYBifGwBy1/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl4">📥 ดาวน์โหลดไฟล์ 4</a>
-        
-        <a href="https://drive.google.com/file/d/1i4ucR0-qW35MhpST3TMI2ZyPusnKlhGa/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl5">📥 ดาวน์โหลดไฟล์ 5</a>
-        
-        <a href="https://drive.google.com/file/d/1MlZRmHrqGj1MU5MNXUsH9oNZ8-tntIkq/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl6">📥 ดาวน์โหลดไฟล์ 6</a>
-        
-        <a href="https://drive.google.com/file/d/1JzSo8rRcGUf4GQTPML7uyfvtWGw6RxPy/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl7">📥 ดาวน์โหลดไฟล์ 7</a>
-        
-        <a href="https://drive.google.com/file/d/1EtOL_d1qEnVhf8K-1C4ZufaYS22gEvd7/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl8">📥 ดาวน์โหลดไฟล์ 8</a>
-        
-        <a href="https://drive.google.com/file/d/1eUwRRJJIJk-tsW1XFMpuhm5xEzphQlFh/view?usp=drivesdk" target="_blank" class="btn btn-drive" id="dl9">📥 ดาวน์โหลดไฟล์ 9</a>
-
-        <br><br>
-        <button class="btn" onclick="goBack()" id="back-btn">⬅️ กลับไปเลือกภาษา</button>
-        <br><br>
+        <div class="footer">
+            &copy; 2026 Kornengel. All rights reserved.
+        </div>
     </div>
 
-    <!-- JavaScript (ระบบควบคุมภาษา) -->
     <script>
-        function setLanguage(lang) {
-            document.getElementById("language-screen").style.display = "none";
+        function startApp(lang) {
+            // ซ่อนหน้าเลือกภาษา และแสดงหน้าหลัก
+            document.getElementById("lang-screen").style.display = "none";
             document.getElementById("main-screen").style.display = "block";
 
+            // เปลี่ยนข้อความตามภาษาที่เลือก
             if (lang === 'th') {
-                document.getElementById("welcome-text").innerText = "ยินดีต้อนรับสู่ J7 Portal!";
-                document.getElementById("sub-text").innerText = "เลือกโปรเจกต์หรือไฟล์ที่คุณต้องการ";
-                document.getElementById("hub-btn").innerText = "🚀 เข้าสู่ Gift Hub";
-                document.getElementById("back-btn").innerText = "⬅️ กลับไปเลือกภาษา";
-                
-                for(let i=1; i<=9; i++) {
-                    document.getElementById("dl"+i).innerText = "📥 ดาวน์โหลดไฟล์ " + i;
-                }
+                document.getElementById("title").innerText = "ยินดีต้อนรับสู่ Kornengel Hub";
+                document.getElementById("subtitle").innerText = "ศูนย์รวมโปรเจกต์และแอปพลิเคชัน";
+                document.getElementById("btn-download").innerText = "ดาวน์โหลดแอปที่จำเป็นกดที่นี่ (ปลอดภัย 100% ได้รับการรับประกัน)";
+                document.getElementById("btn-github").innerText = "🚀 เข้าสู่ Gift Hub (GitHub)";
             } else {
-                document.getElementById("welcome-text").innerText = "Welcome to J7 Portal!";
-                document.getElementById("sub-text").innerText = "Select a project or file to download";
-                document.getElementById("hub-btn").innerText = "🚀 Enter Gift Hub";
-                document.getElementById("back-btn").innerText = "⬅️ Back to Language";
-                
-                for(let i=1; i<=9; i++) {
-                    document.getElementById("dl"+i).innerText = "📥 Download File " + i;
-                }
+                document.getElementById("title").innerText = "Welcome to Kornengel Hub";
+                document.getElementById("subtitle").innerText = "Project and Application Center";
+                document.getElementById("btn-download").innerText = "Download Required Apps Here (100% Safe & Guaranteed)";
+                document.getElementById("btn-github").innerText = "🚀 Enter Gift Hub (GitHub)";
             }
-        }
-
-        function goBack() {
-            document.getElementById("main-screen").style.display = "none";
-            document.getElementById("language-screen").style.display = "block";
         }
     </script>
 

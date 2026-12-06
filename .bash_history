@@ -1,70 +1,3 @@
-i
-logout
-termux-setup-storage
-tar -xzf /storage/emulated/0/Download/final_termux_backup.tar.gz -C /data/data/com.termux/files
-exit
-c-r
-mc
-exit
-exut
-exit
-python
-ls /storage/emulated/0/Download/*.tar.gz
-termux-setup-storage
-tar -xzf /storage/emulated/0/Download/full_j7_backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions
-exit
-python
-python win
-nano
-apt purge mc python nano p7zip git && apt install mc python nano p7zip git && apt clean
-rm win3.py && rm linux.py
-nano win3.py
-nano linux.py
-git add .
-git commit -m "Added turnoff command for exiting GUI"
-git push origin main -f
-git push origin main -f
-rm -f /storage/emulated/0/Download/full_j7_backup.tar.gz
-tar -czf /storage/emulated/0/Download/full_j7_backup.tar.gz -C /data/data/com.termux/files ./home ./usr
-apt uninstall python
- apt uninstall python 
-pkg uninstall python
-tar -xzf /storage/emulated/0/Download/full_j7_backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions
-exit
-tar -xzf /storage/emulated/0/Download/full_j7_backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions
-exit
-legacy
-exit
-sh s.sh
-s.sh
-namo s.sh
-nano s.sh
-sh s.sh
-cd
-nano s.sh
-sh s.sh
-sl
-python kornengelOS.py
-exit
-python
-nano testtype.py
-python testtype.py
-nano testtype.py
-rm -rf __pycache__
-__pycache__/
-*.pyc
-.cache/
-.config/
-.local/
-.bash_history
-.termux/
-storage/
-downloads/
-*.tar.gz
-*.zip
-*.apkapt install zip
-apt install zip
-apt install mtools
 __pycache__/
 *.pyc
 .cache/
@@ -498,3 +431,70 @@ sswap
 ก
 m4
 6
+12
+ห
+apk
+zip win3.py
+mc
+zip ~/win3.py ~/win3.zip
+unzip
+./install.sh
+clang++
+clang
+clane
+d
+s
+df
+gs
+su
+root
+tsu
+f
+d
+r
+r
+r
+ee
+t
+u
+r2
+k
+.m
+c
+m
+c
+mc
+apt
+apt purge apt
+dpkg -i ~/storage/downloads/apt_1.4.10-3_arm.deb
+apt
+pkg
+pa
+pk
+ap
+apy
+apt purge apt
+dpkg -i ~/storage/downloads/apt_1.4.10-3_arm.deb
+python fantasyrpg.py
+j
+jsweerr
+js
+aptg
+apg
+pk
+apk
+al
+พ
+proj
+apt install proj
+apt update
+mv ~/OriginalProject/win3.py ~ 
+mv ~/OriginalProject/linux.py ~ && mv ~/OriginalProject/kornengelOS.py
+mv ~/OriginalProject/kornengelOS.py
+localsend
+lo
+cal
+clec
+calc
+k
+

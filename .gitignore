@@ -18,4 +18,8 @@ rde23e
 # ซ่อนโฟลเดอร์ขยะ
 __pycache__/
 .npm/
-alpine-in-termux/
+alpine-in-termux
+.cache 
+.storage
+OriginalProject
+
