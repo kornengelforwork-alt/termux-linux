@@ -1,92 +1,3 @@
-__pycache__/
-*.pyc
-.cache/
-.config/
-.local/
-.bash_history
-.termux/
-storage/
-downloads/
-*.tar.gz
-*.zip
-*git rm -r --cached __pycache__
-git
-git rm -r --cached __pycache__
-git rm -r --cached downloads
-git rm -r --cached .
-git reset
-nano .gitignore
-git rm -r --cached .
-git add .
-git commit -m "Clean up repository, remove caches and junk files"
-git push origin main -f
-apt install x11-repo
-dpkg -i /storage/emulated/0/Download/dosbox-x_2026.10.01-1_arm.deb
-dpkg -i /storage/emulated/0/Download/dosbox_0.74.3-23_arm-1.deb
-dpkg -i /storage/emulated/0/Download/dosbox*.deb
-apt install -f -s
-nano maze_game.py
-nano toolpixel.py
-mc
-apt install unzip
-apt purge dosbox
- apt install unzip
-unzip -v
-apt purge p7zip && apt clean
-nano win3.py
-python win3.py
-python tool.py
-exit
-rm -f linux.py win3.py kornengelOS.py
-nano linux.py
-nano win3.py
-nano kornengelOS.py
-python kornengelOS.py
-exit
-mc
-mc
-cp /storage/emulated/0/Download/chatserver.py ~/termux-linux/ && cp /storage/emulated/0/Download/chatuser.py ~/termux-linux/
-apt purge cp && apt install cp
-cp
-cp --help
-cp /storage/emulated/0/Download/chatserver.py .
-cp /storage/emulated/0/Download/chatuser.py .
-nano chat.py
-ls
-mv chat.py chat.md
-ls
-git add chat.md
-git commit -m "Add chat documentation"
-git push origin main -f
-apt purge mc sl git nano python mtools zip unzip && apt install mc sl git nano python mtools zip unzip && apt clean
-nano gamedungeon.py
-apt upgrade apt -s
-apt upgrade termux-exec termux-keyring
-apt install -f -s
-git add . && git commit -m "Update Dungeon RPG to WASD edition" && git push origin main -f
-# 🗡️ Dungeon Adventure (WASD Edition)
-[🇬🇧 English](#english) | [🇹🇭 ภาษาไทย](#thai)
----
-## <a name="english"></a>🇬🇧 English
-A text-based RPG adventure game where you must survive the dark dungeon, fight monsters, and collect gold. This version features real-time key presses (no need to press Enter).
-### ✨ Features
-- **Bilingual Support:** Choose Thai or English at the start.
-- **Real-time Controls:** Use W, A, S, D for movement and J, K, L for combat.
-- **Random Events:** Encounter monsters, treasure chests, traps, and healing fountains.
-### 🎮 How to Play
-1. Run the game: `python dungeon_rpg.py`
-2. Select Language: Press `t` for Thai or `e` for English.
-3. Movement: Press `W`, `A`, `S`, or `D` to explore the dungeon.
-4. Combat:
-   - `J`: Attack the monster.
-   - `K`: Drink a potion to heal.
-   - `L`: Try to run away (50% chance).
-5. Quit: Press `Q` to exit the game.
----
-## <a name="thai"></a>🇹🇭 ภาษาไทย (For Thai Users)
-เกมผจญภัยแบบข้อความที่คุณต้องเอาชีวิตรอดในดันเจี้ยนที่มืดมิด ต่อสู้กับมอนสเตอร์ และสะสมทองคำ เวอร์ชันนี้ใช้การกดปุ่มแบบเรียลไทม์ (ไม่ต้องกด Enter)
-### ✨ ฟีเจอร์หลัก
-- **รองรับ 2 ภาษา:** เลือกไทยหรืออังกฤษได้ตอนเริ่มเกม
 - **ควบคุมแบบเรียลไทม์:** ใช้ปุ่ม W, A, S, D ในการเดิน และ J, K, L ในการต่อสู้
 - **เหตุการณ์สุ่ม:** เจอมอนสเตอร์, หีบสมบัติ, กับดัก, และน้ำพุฟื้นฟูเลือด
 ### 🎮 วิธีเล่น
@@ -498,3 +409,92 @@ clec
 calc
 k
 
+touch ~/myapp/index.html
+apt upgrade -y
+rm -f ~/storage/downloads/blacklogics.apk && apt install curl -y && curl -s https://api.github.com/repos/NexusTeamOfficial/BlackLogics/releases/latest | grep browser_download_url | grep -i apk | head -n 1 && curl -L $(curl -s https://api.github.com/repos/NexusTeamOfficial/BlackLogics/releases/latest | grep browser_download_url | grep -i apk | head -n 1 | cut -d '"' -f 4) -o ~/storage/downloads/blacklogics.apk && ls -lh ~/storage/downloads/blacklogics.apk
+rm -f ~/storage/downloads/blacklogics.apk && apt install curl -y && curl -s https://api.github.com/repos/NexusTeamOfficial/BlackLogics-Open-Source/releases/latest | grep browser_download_url && curl -L $(curl -s https://api.github.com/repos/NexusTeamOfficial/BlackLogics-Open-Source/releases/latest | grep browser_download_url | head -n 1 | cut -d '"' -f 4) -o ~/storage/downloads/blacklogics.apk && ls -lh ~/storage/downloads/blacklogics.apk
+rm -f ~/storage/downloads/blacklogics.apk && curl -L https://github.com/NexusTeamOfficial/BlackLogics-Open-Source/releases/download/v0.2.0/BlackLogics_0.2.0.apk -o ~/storage/downloads/blacklogics.apk && ls -lh ~/storage/downloads/blacklogics.apk
+rm ~/storage/downloads/blacklogics.apk
+apt purge apk-tools
+apt update && apt install apk-tools -y && aapt version
+apt purge apk-tools && apt autoremove --purge && apt install aapt && apt clean && aapt --version
+apt search aapt
+mkdir -p ~/myapp && ls -lh ~/myapp
+mc
+mc
+x
+/data/data/com.termux/files/usr/libexec/mc/extfs.d/deb run /data/data/com.termux/files/home/storage/shared/Download/apt_1.4.10-3_arm.deb INSTALL
+python chatserver.py
+apt install nodejs -y
+apt search nodejs
+p
+npm install -g @google/clasp
+npm uninstall -g @google/clasp
+npm uninstall -g @google/clasp && npm install -g @google/clasp@2.4.2
+npm cache clean --force
+clasp -v
+npm install -g @google/clasp@2.3.1
+xgh
+sh
+./clone.sh
+/data/data/com.termux/files/usr/libexec/mc/extfs.d/deb run /data/data/com.termux/files/home/storage/shared/Download/apt_1.4.10-3_arm.deb INSTALL
+rm
+rm -f ~/myapp
+apt purge nano -y
+cd ~/kornengel_os_app
+vim assets/index.html
+mc
+javac -source 1.8 -target 1.8 MainActivity.java
+apt install d8 -y
+dx --dex --output=classes.dex MainActivity.class
+apt install openjdk-8 
+apt install ecj -y
+apt ecj -source 1.8 -target 1.8 MainActivity.java
+ecj -source 1.8 -target 1.8 MainActivity.java
+ecj -source 1.7 -target 1.7 MainActivity.java
+dx --dex --output=classes.dex MainActivity.class
+mkdir -p com/kornengel/myos
+mv MainActivity.class com/kornengel/myos/
+dx --dex --output=classes.dex com/
+vim MainActivity.java
+ecj -source 1.7 -target 1.7 MainActivity.java
+dx --dex --output=classes.dex MainActivity.class
+ls -lh classes.dex
+aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk classes.dex
+aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk classes.dex
+mc
+aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk classes.dex
+mc
+aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk
+ls -lh AndroidManifest.xml
+mc
+ls -lh AndroidManifest.xml
+aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk
+touch 1.py
+d
+d
+d
+s
+apt install nano
+ecj -source 1.7 -target 1.7 -d . MainActivity.java && rm -f classes.dex && dx --dex --output=classes.dex . && aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk && zip -j app_unsigned.apk classes.dex && apksigner -p 123456 mykey.keystore app_unsigned.apk app_signed.apk && cp app_signed.apk ~/storage/downloads/
+cd kornengel_os_app
+ecj -source 1.7 -target 1.7 -d . MainActivity.java && rm -f classes.dex && dx --dex --output=classes.dex . && aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk && zip -j app_unsigned.apk classes.dex && apksigner -p 123456 mykey.keystore app_unsigned.apk app_signed.apk && \
+ecj -source 1.7 -target 1.7 -d . MainActivity.java && rm -f classes.dex && dx --dex --output=classes.dex . && aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk && zip -j app_unsigned.apk classes.dex && apksigner -p 123456 mykey.keystore app_unsigned.apk app_signed.apk && cp app_signed.apk ~/storage/downloads/
+rm -f MainActivity.class classes.dex
+rm -rf com
+ecj -source 1.7 -target 1.7 -d . MainActivity.java
+dx --dex --output=classes.dex .
+p
+rm -f classes.dex
+dx --dex --output=classes.dex com/kornengel/myos/MainActivity.class
+aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk
+zip -j app_unsigned.apk classes.dex
+apksigner -p 123456 mykey.keystore app_unsigned.apk app_signed.apk
+mc
+aapt package -f -M AndroidManifest.xml -S res -A assets -I $PREFIX/share/aapt/android.jar -F app_unsigned.apk && zip -j app_unsigned.apk classes.dex && apksigner -p 123456 mykey.keystore app_unsigned.apk app_signed.apk && cp app_signed.apk ~/storage/downloads/
+reset && clear
+tmux new -s clear
+s
+d
+d
+dd

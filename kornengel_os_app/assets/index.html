@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { background:#000; color:#00ff00; font-family:monospace; padding:16px; margin:0; }
+h2 { color:#00ffcc; }
+.btn { background:#00ff00; color:#000; border:none; padding:10px 18px; font-size:16px; font-weight:bold; margin:4px 4px 8px 0; }
+.btn:active { background:#00aa00; }
+.box { border:1px solid #00ff00; padding:10px; margin-top:10px; }
+input[type=text] { background:#111; color:#00ff00; border:1px solid #00ff00; padding:8px; width:65%; font-family:monospace; }
+.hidden { display:none; }
+</style>
+</head>
+<body>
+
+<div id="lang-screen">
+  <h2>Select Language / เลือกภาษา</h2>
+  <button class="btn" onclick="setLang('th')">ภาษาไทย</button>
+  <button class="btn" onclick="setLang('en')">English</button>
+</div>
+
+<div id="main-screen" class="hidden">
+  <div>====================================</div>
+  <div>&nbsp;&nbsp;KORNENGEL OS v1.0</div>
+  <div>====================================</div>
+  <div id="lbl-status">Status: ONLINE</div>
+  <div><span id="lbl-time">Time:</span> <span id="clock">--:--:--</span></div>
+  <div><span id="lbl-batt">Battery:</span> <span id="battery">--</span>%</div>
+
+  <div class="box">
+    <div id="lbl-test">> Touch Test:</div>
+    <button class="btn" id="btn-tap" onclick="testTouch()">TAP ME</button>
+    <div id="touch-result" style="color:#00ffff;"></div>
+  </div>
+
+  <div class="box">
+    <div id="lbl-cmd">> Command Terminal:</div>
+    <input type="text" id="cmd-input" placeholder="help">
+    <button class="btn" onclick="runCmd()">RUN</button>
+    <div id="cmd-output" style="margin-top:8px; white-space:pre-wrap;"></div>
+  </div>
+
+  <div class="box">
+    <button class="btn" onclick="goSetup()">Reboot / Setup</button>
+  </div>
+</div>
+
+<script>
+var currentLang = 'th';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('lang-screen').className = 'hidden';
+  document.getElementById('main-screen').className = '';
+
+  if (lang === 'th') {
+    document.getElementById('lbl-status').innerText = 'สถานะ: ออนไลน์';
+    document.getElementById('lbl-time').innerText = 'เวลา:';
+    document.getElementById('lbl-batt').innerText = 'แบตเตอรี่:';
+    document.getElementById('lbl-test').innerText = '> ทดสอบหน้าจอสัมผัส:';
+    document.getElementById('btn-tap').innerText = 'กดตรงนี้';
+    document.getElementById('lbl-cmd').innerText = '> เทอร์มินัลคำสั่ง:';
+    document.getElementById('cmd-input').placeholder = 'help';
+  } else {
+    document.getElementById('lbl-status').innerText = 'Status: ONLINE';
+    document.getElementById('lbl-time').innerText = 'Time:';
+    document.getElementById('lbl-batt').innerText = 'Battery:';
+    document.getElementById('lbl-test').innerText = '> Touch Test:';
+    document.getElementById('btn-tap').innerText = 'TAP ME';
+    document.getElementById('lbl-cmd').innerText = '> Command Terminal:';
+    document.getElementById('cmd-input').placeholder = 'help';
+  }
+}
+
+function goSetup() {
+  document.getElementById('main-screen').className = 'hidden';
+  document.getElementById('lang-screen').className = '';
+}
+
+function testTouch() {
+  document.getElementById('touch-result').innerText =
+    (currentLang === 'th') ? '> สำเร็จ: ตรวจพบการแตะหน้าจอ!' : '> SUCCESS: Touch input detected!';
+}
+
+function runCmd() {
+  var inp = document.getElementById('cmd-input');
+  var out = document.getElementById('cmd-output');
+  var cmd = inp.value.trim().toLowerCase();
+  inp.value = '';
+  var isTh = (currentLang === 'th');
+
+  if (cmd === '') return;
+  if (cmd === 'help') {
+    out.innerText = isTh
+      ? 'คำสั่งที่ใช้ได้: help, time, battery, clear, reboot, shutdown'
+      : 'Available: help, time, battery, clear, reboot, shutdown';
+  } else if (cmd === 'time') {
+    out.innerText = (isTh ? 'เวลา: ' : 'Time: ') + document.getElementById('clock').innerText;
+  } else if (cmd === 'battery') {
+    out.innerText = (isTh ? 'แบตเตอรี่: ' : 'Battery: ') + document.getElementById('battery').innerText + '%';
+  } else if (cmd === 'clear') {
+    out.innerText = '';
+  } else if (cmd === 'reboot') {
+    goSetup();
+  } else if (cmd === 'shutdown') {
+    out.innerText = isTh ? 'กำลังปิดระบบ... บายบาย!' : 'Shutting down... Bye!';
+  } else {
+    out.innerText = (isTh ? 'ไม่รู้จักคำสั่ง: ' : 'Unknown command: ') + cmd;
+  }
+}
+
+setInterval(function() {
+  if (typeof Android !== 'undefined') {
+    try {
+      document.getElementById('clock').innerText = Android.getTime();
+      document.getElementById('battery').innerText = Android.getBatteryLevel();
+    } catch (e) {}
+  }
+}, 1000);
+</script>
+</body>
+</html>
