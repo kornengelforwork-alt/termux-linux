@@ -1,0 +1,23 @@
+[cmdline]
+0=cd ..
+1=cd ~/storage/shared/dish
+2=
+
+[Dir Hist New Right Panel]
+0=/data/data/com.termux/files/home
+1=/data/data/com.termux/files/home/storage/shared/dish
+
+[Dir Hist New Left Panel]
+0=/data/data/com.termux/files
+1=/data/data/com.termux/files/usr
+2=/data/data/com.termux/files/usr/var
+3=/data/data/com.termux/files/usr/var/cache
+4=/data/data/com.termux/files/usr/var/cache/apt
+5=/data/data/com.termux/files/usr/var/cache/apt/archives/partial
+6=/data/data/com.termux/files/usr/var/cache/apt/archives
+7=/data/data/com.termux/files/home/storage
+8=/data/data/com.termux/files/home/storage/shared
+9=/data/data/com.termux/files/home/storage/shared/inshot
+10=/data/data/com.termux/files/home/storage/shared/dish/all_app.zip/uzip://
+11=/data/data/com.termux/files/home
+12=/data/data/com.termux/files/home/storage/shared/dish

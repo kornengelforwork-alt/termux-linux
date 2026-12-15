@@ -1,0 +1,35 @@
+# ซ่อนไฟล์ระบบและประวัติ
+.bashrc
+.gitconfig
+.ssh/
+.node_repl_history
+.python_history
+.viminfo
+.wget-hsts
+
+# ซ่อนไฟล์ส่วนตัว
+errorlog.txt
+kornengel_vault.json
+
+# ซ่อนไฟล์โปรแกรมที่ไม่มีนามสกุล (Executable)
+rde23e
+
+# ซ่อนโฟลเดอร์ขยะ
+__pycache__/
+.npm/
+alpine-in-termux
+.cache 
+.storage
+OriginalProject
+!*.html
+#ไฟล์ส่วนตัว
+.ssh/
+.bashrc
+.gitconfig
+.viminfo
+.python_history
+.node_repl_history
+.wget-hsts
+kornengel_vault.json
+errorlog.txt
+*.keystore

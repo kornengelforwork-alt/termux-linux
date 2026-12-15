@@ -1,0 +1,14 @@
+me": "Smart Calculator J7",
+  "short_name": "Calc J7",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1e1e1e",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2343/2343891.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
