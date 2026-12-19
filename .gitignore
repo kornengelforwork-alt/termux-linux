@@ -1,4 +1,4 @@
-# ซ่อนไฟล์ระบบและประวัติ
+# ไฟล์ระบบและประวัติ
 .bashrc
 .gitconfig
 .ssh/
@@ -7,29 +7,50 @@
 .viminfo
 .wget-hsts
 
-# ซ่อนไฟล์ส่วนตัว
-errorlog.txt
-kornengel_vault.json
-
-# ซ่อนไฟล์โปรแกรมที่ไม่มีนามสกุล (Executable)
-rde23e
-
-# ซ่อนโฟลเดอร์ขยะ
-__pycache__/
+# โฟลเดอร์ตั้งค่าและแคช
+.config/
+.cache/
+.local/
 .npm/
-alpine-in-termux
-.cache 
-.storage
-OriginalProject
-!*.html
-#ไฟล์ส่วนตัว
-.ssh/
-.bashrc
-.gitconfig
-.viminfo
-.python_history
-.node_repl_history
-.wget-hsts
+__pycache__/
+*.pyc
+
+# ไฟล์ส่วนตัวและข้อมูลสำคัญ
 kornengel_vault.json
+sales_history.json
+api.json
 errorlog.txt
 *.keystore
+*.jks
+
+# พื้นที่เก็บข้อมูลมือถือและไฟล์มีเดีย
+storage/
+downloads/
+alpine-in-termux/
+OriginalProject/
+*.apk
+*.deb
+*.zip
+*.7z
+*.mp4
+*.mkv
+*.mp3
+
+# ไฟล์โปรแกรมที่คอมไพล์แล้ว (Executable)
+rde23e
+hangman
+hangman_armv7
+dungeon
+dungeon_armv7
+dungeon2d
+dungeon2d_armv7
+xo
+game
+
+# อนุญาตไฟล์เว็บที่ตั้งใจทำ
+!*.html
+!*.css
+!*.js
+
+# ถ้าไม่ต้องการเก็บหน้าเว็บที่เซฟมาจาก GitHub
+assets.html
