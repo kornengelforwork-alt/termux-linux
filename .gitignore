@@ -54,3 +54,5 @@ game
 
 # ถ้าไม่ต้องการเก็บหน้าเว็บที่เซฟมาจาก GitHub
 assets.html
+# ขยะ
+.bash_history
