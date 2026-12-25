@@ -56,3 +56,9 @@ game
 assets.html
 # ขยะ
 .bash_history
+s
+*.apk
+kornengel_os_app/app_signed.apk
+kornengel_os_app/app_unsigned.apk
+myapp-signed.apk
+myapp-unsigned.apk
