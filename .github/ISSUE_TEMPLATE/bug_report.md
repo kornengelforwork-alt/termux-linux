@@ -9,8 +9,8 @@ labels: bug
 ...
 
 ## อุปกรณ์ / Device
-- Device: Samsung Galaxy J7 (2015)
-- Android: 6.0
+- Device: 
+- Android: 
 - App/Game version: 
 
 ## ขั้นตอนเกิดซ้ำ / Steps to reproduce
