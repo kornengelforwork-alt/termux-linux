@@ -62,3 +62,12 @@ kornengel_os_app/app_signed.apk
 kornengel_os_app/app_unsigned.apk
 myapp-signed.apk
 myapp-unsigned.apk
+# ไฟล์ที่ไม่ใช่ open source หรือไฟล์ที่ compile แล้ว
+*.class
+*.dex
+*.apk
+*.keystore
+osapp/com/
+osapp/classes.dex
+osapp/app_unsigned.apk
+osapp/app_signed.apk
