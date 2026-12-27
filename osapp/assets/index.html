@@ -1,139 +1,186 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kornengel OS</title>
-<style>
-body { background:#000; color:#00ff00; font-family:monospace; padding:12px; margin:0; }
-h2 { color:#00ffcc; }
-.btn { background:#00ff00; color:#000; border:none; padding:10px 18px; font-size:16px; font-weight:bold; margin:4px 4px 8px 0; }
-.btn:active { background:#00aa00; }
-.box { border:1px solid #00ff00; padding:10px; margin-top:10px; }
-input[type=text] { background:#111; color:#00ff00; border:1px solid #00ff00; padding:8px; width:65%; font-family:monospace; }
-.hidden { display:none; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kornengel OS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px; background: #05070d; color: #d7e3ff;
+      font-family: monospace;
+    }
+    .hidden { display: none; }
+    #screen-lang, #screen-main {
+      max-width: 640px; margin: 0 auto;
+    }
+    h1 { font-size: 24px; text-align: center; color: #6ee7ff; }
+    .sub { text-align: center; color: #8aa2c8; margin-bottom: 18px; }
+    .btn {
+      display: block; width: 100%; padding: 12px; margin: 8px 0;
+      background: #10203a; color: #d7e3ff; border: 1px solid #2b5c9e;
+      border-radius: 10px; font-family: monospace; font-size: 15px;
+      cursor: pointer;
+    }
+    .btn:active { background: #1c3b6b; }
+    .row { display: flex; gap: 8px; }
+    .row .btn { flex: 1; }
+    .status {
+      background: #0a1424; border: 1px solid #1f3a63; border-radius: 10px;
+      padding: 12px; margin: 10px 0;
+    }
+    .status div { margin: 4px 0; }
+    .online { color: #4ade80; }
+    #term-out {
+      background: #02040a; border: 1px solid #1f3a63; border-radius: 10px;
+      height: 150px; overflow-y: auto; padding: 10px; font-size: 13px;
+      white-space: pre-wrap; margin-bottom: 8px;
+    }
+    #term-in {
+      width: 100%; padding: 10px; background: #0a1424; color: #d7e3ff;
+      border: 1px solid #2b5c9e; border-radius: 10px; font-family: monospace;
+      font-size: 15px;
+    }
+  </style>
 </head>
 <body>
 
-<div id="lang-screen">
-  <h2>Select Language / เลือกภาษา</h2>
-  <button class="btn" onclick="setLang('th')">ภาษาไทย</button>
-  <button class="btn" onclick="setLang('en')">English</button>
-</div>
-
-<div id="main-screen" class="hidden">
-  <div>====================================</div>
-  <div>&nbsp;&nbsp;KORNENGEL OS v1.0</div>
-  <div>====================================</div>
-  <div id="lbl-status">สถานะ: ออนไลน์</div>
-  <div><span id="lbl-time">เวลา:</span> <span id="clock">--:--:--</span></div>
-  <div><span id="lbl-batt">แบตเตอรี่:</span> <span id="battery">--</span>%</div>
-
-  <div class="box">
-    <div id="lbl-test">&gt; ทดสอบหน้าจอสัมผัส:</div>
-    <button class="btn" id="btn-tap" onclick="testTouch()">กดตรงนี้</button>
-    <div id="touch-result" style="color:#00ffff;"></div>
+  <!-- หน้าเลือกภาษาไทย/อังกฤษ ตามกฎเหล็กข้อ 3 -->
+  <div id="screen-lang">
+    <h1>KORNENGEL OS</h1>
+    <p class="sub">เลือกภาษา / Select Language</p>
+    <button class="btn" onclick="setLang('th')">ภาษาไทย</button>
+    <button class="btn" onclick="setLang('en')">English</button>
   </div>
 
-  <div class="box">
-    <div id="lbl-cmd">&gt; เทอร์มินัลคำสั่ง:</div>
-    <input type="text" id="cmd-input" placeholder="help">
-    <button class="btn" onclick="runCmd()">RUN</button>
-    <div id="cmd-output" style="margin-top:8px; white-space:pre-wrap;"></div>
-  </div>
+  <!-- หน้าหลัก -->
+  <div id="screen-main" class="hidden">
+    <h1>KORNENGEL OS v1.5 Beta</h1>
+    <div class="status">
+      <div>สถานะ / Status: <span class="online" id="os-status">ONLINE</span></div>
+      <div>เวลา / Time: <span id="os-time">--:--</span></div>
+      <div>แบตเตอรี่ / Battery: <span id="os-battery">--%</span></div>
+    </div>
 
-  <div class="box">
-    <button class="btn" id="btn-reboot" onclick="goSetup()">Reboot / Setup</button>
+    <div class="row">
+      <button class="btn" id="btn-touch" onclick="testTouch()">ทดสอบทัช</button>
+      <button class="btn" id="btn-reboot" onclick="rebootOS()">รีบูต</button>
+    </div>
+
+    <!-- ปุ่ม Report Bug และ ปุ่มที่ 2 Q&A -->
     <button class="btn" id="btn-report" onclick="reportBug()">Report Bug</button>
+    <button class="btn" id="btn-qa" onclick="openQA()">Q&A</button>
+
+    <div id="term-out"></div>
+    <input id="term-in" onkeydown="if(event.key==='Enter')runCmd()" placeholder="พิมพ์คำสั่ง เช่น help / time / battery / clear / reboot / shutdown">
+
+    <div class="row" style="margin-top:8px;">
+      <button class="btn" id="btn-setup" onclick="rebootOS()">Setup</button>
+      <button class="btn" id="btn-shutdown" onclick="shutdownOS()">Shutdown</button>
+    </div>
   </div>
-</div>
 
-<script>
-var currentLang = 'th';
+  <script>
+    var currentLang = 'th';
 
-function setLang(lang) {
-  currentLang = lang;
-  document.getElementById('lang-screen').className = 'hidden';
-  document.getElementById('main-screen').className = '';
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('screen-lang').classList.add('hidden');
+      document.getElementById('screen-main').classList.remove('hidden');
 
-  if (lang === 'th') {
-    document.getElementById('lbl-status').innerText = 'สถานะ: ออนไลน์';
-    document.getElementById('lbl-time').innerText = 'เวลา:';
-    document.getElementById('lbl-batt').innerText = 'แบตเตอรี่:';
-    document.getElementById('lbl-test').innerText = '> ทดสอบหน้าจอสัมผัส:';
-    document.getElementById('btn-tap').innerText = 'กดตรงนี้';
-    document.getElementById('lbl-cmd').innerText = '> เทอร์มินัลคำสั่ง:';
-    document.getElementById('cmd-input').placeholder = 'help';
-    document.getElementById('btn-reboot').innerText = 'Reboot / Setup';
-    document.getElementById('btn-report').innerText = 'รายงานบั๊ก (Report Bug)';
-  } else {
-    document.getElementById('lbl-status').innerText = 'Status: ONLINE';
-    document.getElementById('lbl-time').innerText = 'Time:';
-    document.getElementById('lbl-batt').innerText = 'Battery:';
-    document.getElementById('lbl-test').innerText = '> Touch Test:';
-    document.getElementById('btn-tap').innerText = 'TAP ME';
-    document.getElementById('lbl-cmd').innerText = '> Command Terminal:';
-    document.getElementById('cmd-input').placeholder = 'help';
-    document.getElementById('btn-reboot').innerText = 'Reboot / Setup';
-    document.getElementById('btn-report').innerText = 'Report Bug';
-  }
-}
+      if (lang === 'th') {
+        document.getElementById('btn-touch').innerText = 'ทดสอบทัช';
+        document.getElementById('btn-reboot').innerText = 'รีบูต';
+        document.getElementById('btn-setup').innerText = 'ตั้งค่า';
+        document.getElementById('btn-shutdown').innerText = 'ปิดเครื่อง';
+        document.getElementById('btn-report').innerText = 'รายงานบั๊ก (Report Bug)';
+        document.getElementById('btn-qa').innerText = 'ถาม-ตอบ (Q&A)';
+      } else {
+        document.getElementById('btn-touch').innerText = 'Touch Test';
+        document.getElementById('btn-reboot').innerText = 'Reboot';
+        document.getElementById('btn-setup').innerText = 'Setup';
+        document.getElementById('btn-shutdown').innerText = 'Shutdown';
+        document.getElementById('btn-report').innerText = 'Report Bug';
+        document.getElementById('btn-qa').innerText = 'Q&A';
+      }
 
-function goSetup() {
-  document.getElementById('main-screen').className = 'hidden';
-  document.getElementById('lang-screen').className = '';
-}
+      updateStatus();
+    }
 
-function testTouch() {
-  document.getElementById('touch-result').innerText =
-    (currentLang === 'th') ? '> สำเร็จ: ตรวจพบการแตะหน้าจอ!' : '> SUCCESS: Touch input detected!';
-}
+    function updateStatus() {
+      try {
+        if (typeof Android !== 'undefined') {
+          if (Android.getTime) document.getElementById('os-time').innerText = Android.getTime();
+          if (Android.getBatteryLevel) document.getElementById('os-battery').innerText = Android.getBatteryLevel() + '%';
+        }
+      } catch (e) {}
+    }
 
-function runCmd() {
-  var inp = document.getElementById('cmd-input');
-  var out = document.getElementById('cmd-output');
-  var cmd = inp.value.trim().toLowerCase();
-  inp.value = '';
-  var isTh = (currentLang === 'th');
+    function testTouch() {
+      termLog(currentLang === 'th' ? 'ทดสอบทัช: ทำงานปกติ' : 'Touch test: OK');
+    }
 
-  if (cmd === '') return;
-  if (cmd === 'help') {
-    out.innerText = isTh
-      ? 'คำสั่งที่ใช้ได้: help, time, battery, clear, reboot, shutdown'
-      : 'Available: help, time, battery, clear, reboot, shutdown';
-  } else if (cmd === 'time') {
-    out.innerText = (isTh ? 'เวลา: ' : 'Time: ') + document.getElementById('clock').innerText;
-  } else if (cmd === 'battery') {
-    out.innerText = (isTh ? 'แบตเตอรี่: ' : 'Battery: ') + document.getElementById('battery').innerText + '%';
-  } else if (cmd === 'clear') {
-    out.innerText = '';
-  } else if (cmd === 'reboot') {
-    goSetup();
-  } else if (cmd === 'shutdown') {
-    out.innerText = isTh ? 'กำลังปิดระบบ... บายบาย!' : 'Shutting down... Bye!';
-  } else {
-    out.innerText = (isTh ? 'ไม่รู้จักคำสั่ง: ' : 'Unknown command: ') + cmd;
-  }
-}
+    function reportBug() {
+      var url = "https://github.com/kornengelforwork-alt/termux-linux/issues/new?template=bug_report.md&title=%5BBUG%5D%20";
+      if (typeof Android !== 'undefined' && Android.openUrl) {
+        Android.openUrl(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
 
-function reportBug() {
-  var url = "https://github.com/kornengelforwork-alt/termux-linux/issues/new?template=bug_report.md&title=%5BBUG%5D%20";
-  if (typeof Android !== 'undefined' && Android.openUrl) {
-    Android.openUrl(url);
-  } else {
-    window.open(url, "_blank");
-  }
-}
+    function openQA() {
+      var url = "https://github.com/kornengelforwork-alt/termux-linux/issues?q=label%3Aquestion";
+      if (typeof Android !== 'undefined' && Android.openUrl) {
+        Android.openUrl(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
 
-setInterval(function() {
-  if (typeof Android !== 'undefined') {
-    try {
-      document.getElementById('clock').innerText = Android.getTime();
-      document.getElementById('battery').innerText = Android.getBatteryLevel();
-    } catch (e) {}
-  }
-}, 1000);
-</script>
+    function rebootOS() {
+      termLog(currentLang === 'th' ? 'กำลังรีบูตระบบ...' : 'Rebooting system...');
+    }
+
+    function shutdownOS() {
+      termLog(currentLang === 'th' ? 'กำลังปิดเครื่อง...' : 'Shutting down...');
+    }
+
+    function termLog(msg) {
+      var out = document.getElementById('term-out');
+      out.innerText += msg + "\n";
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function runCmd() {
+      var input = document.getElementById('term-in');
+      var cmd = input.value.trim();
+      input.value = '';
+      if (!cmd) return;
+      termLog("> " + cmd);
+
+      if (cmd === 'help') {
+        termLog(currentLang === 'th'
+          ? 'คำสั่ง: help, time, battery, clear, reboot, shutdown'
+          : 'Commands: help, time, battery, clear, reboot, shutdown');
+      } else if (cmd === 'time') {
+        updateStatus();
+        termLog(document.getElementById('os-time').innerText);
+      } else if (cmd === 'battery') {
+        updateStatus();
+        termLog(document.getElementById('os-battery').innerText);
+      } else if (cmd === 'clear') {
+        document.getElementById('term-out').innerText = '';
+      } else if (cmd === 'reboot') {
+        rebootOS();
+      } else if (cmd === 'shutdown') {
+        shutdownOS();
+      } else {
+        termLog(currentLang === 'th' ? 'ไม่รู้จักคำสั่ง: ' + cmd : 'Unknown command: ' + cmd);
+      }
+    }
+
+    setInterval(updateStatus, 10000);
+  </script>
 </body>
 </html>
