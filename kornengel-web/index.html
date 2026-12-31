@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kornengel OS - FAQ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: #05070d; color: #d7e3ff; font-family: monospace; }
+    .hidden { display: none; }
+    #screen-lang, #screen-faq { max-width: 640px; margin: 0 auto; }
+    h1 { font-size: 22px; text-align: center; color: #6ee7ff; }
+    .sub { text-align: center; color: #8aa2c8; margin-bottom: 18px; }
+    .btn {
+      display: block; width: 100%; padding: 12px; margin: 8px 0;
+      background: #10203a; color: #d7e3ff; border: 1px solid #2b5c9e;
+      border-radius: 10px; font-family: monospace; font-size: 15px; cursor: pointer;
+    }
+    .btn:active { background: #1c3b6b; }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    .row .btn { flex: 1; }
+    #faq-search {
+      width: 100%; padding: 10px; background: #0a1424; color: #d7e3ff;
+      border: 1px solid #2b5c9e; border-radius: 10px; font-family: monospace;
+      font-size: 15px; margin-bottom: 12px;
+    }
+    details {
+      background: #0a1424; border: 1px solid #1f3a63; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: bold; color: #6ee7ff; outline: none; }
+    .answer { margin-top: 8px; color: #c9d1d9; line-height: 1.6; font-size: 14px; }
+    .note { text-align: center; color: #8aa2c8; font-size: 13px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- หน้าเลือกภาษาไทย/อังกฤษ ตามกฎเหล็กข้อ 3 -->
+  <div id="screen-lang">
+    <h1>KORNENGEL OS</h1>
+    <p class="sub">เลือกภาษา / Select Language</p>
+    <button class="btn" onclick="setLang('th')">ภาษาไทย</button>
+    <button class="btn" onclick="setLang('en')">English</button>
+  </div>
+
+  <!-- หน้า FAQ -->
+  <div id="screen-faq" class="hidden">
+    <h1 id="faq-title">คำถามที่พบบ่อย (FAQ)</h1>
+    <input id="faq-search" oninput="filterFaq()" placeholder="ค้นหาคำถาม...">
+    <div id="faq-list"></div>
+    <div class="row">
+      <button class="btn" id="btn-qa" onclick="openQA()">ถามคำถามเพิ่ม (Q&A)</button>
+      <button class="btn" id="btn-back" onclick="backLang()">เปลี่ยนภาษา</button>
+    </div>
+    <p class="note" id="faq-note">Kornengel OS v1.5 • FAQ</p>
+  </div>
+
+  <script>
+    var currentLang = 'th';
+    var faqData = {
+      th: {
+        title: 'คำถามที่พบบ่อย (FAQ)',
+        search: 'ค้นหาคำถาม...',
+        qaBtn: 'ถามคำถามเพิ่ม (Q&A)',
+        backBtn: 'เปลี่ยนภาษา',
+        note: 'Kornengel OS v1.5 • FAQ',
+        items: [
+          { q: 'Kornengel OS คืออะไร?', a: 'ระบบจำลองและชุดแอป/เกมที่พัฒนาบน Android โดยใช้ WebView และเครื่องมือใน Termux' },
+          { q: 'เวอร์ชัน 1.0 กับ 1.5 ต่างกันอย่างไร?', a: '1.0 เป็นรุ่นทางการแรก ส่วน 1.5 ทางการมีปุ่ม Report Bug, ปุ่ม Q&A และไอคอนน้องฮูก' },
+          { q: 'ติดตั้ง APK แล้วไอคอนไม่เปลี่ยนทำอย่างไร?', a: 'ให้ถอนแอปเดิมก่อนติดตั้งตัวใหม่ หรือรีสตาร์ท launcher/เครื่องหนึ่งครั้ง' },
+          { q: 'ปุ่ม Report Bug และ Q&A ทำงานอย่างไร?', a: 'Report Bug เปิด GitHub Issues พร้อมเทมเพลต ส่วน Q&A เปิดหน้ารวมคำถามที่กรองด้วย label question' },
+          { q: 'ต้องใช้อินเทอร์เน็ตไหม?', a: 'เกมและเครื่องมือส่วนใหญ่ใช้ออฟไลน์ได้ ยกเว้นฟีเจอร์ที่เปิดลิงก์หรืออัปเดตผ่าน GitHub' },
+          { q: 'รองรับ Android เวอร์ชันไหน?', a: 'ออกแบบให้ใช้ได้ตั้งแต่ Android 6.0 ขึ้นไป และทดสอบหลักบน Samsung Galaxy J7 (2015)' },
+          { q: 'ดาวน์โหลดเวอร์ชันล่าสุดได้จากไหน?', a: 'จากหน้า Releases ของ repo termux-linux บน GitHub' }
+        ]
+      },
+      en: {
+        title: 'Frequently Asked Questions (FAQ)',
+        search: 'Search questions...',
+        qaBtn: 'Ask a question (Q&A)',
+        backBtn: 'Change language',
+        note: 'Kornengel OS v1.5 • FAQ',
+        items: [
+          { q: 'What is Kornengel OS?', a: 'A simulated OS and app/game suite built for Android using WebView and Termux tools.' },
+          { q: 'What is the difference between 1.0 and 1.5?', a: '1.0 is the first official release; 1.5 official adds Report Bug, Q&A buttons, and the Nong Hook icon.' },
+          { q: 'App icon did not change after installing APK. What to do?', a: 'Uninstall the old app first, then install the new APK, or restart the launcher/device once.' },
+          { q: 'How do Report Bug and Q&A work?', a: 'Report Bug opens GitHub Issues with the bug template; Q&A opens issues filtered by the question label.' },
+          { q: 'Does it need internet?', a: 'Most games and tools work offline; only link-opening and GitHub update features need internet.' },
+          { q: 'Which Android versions are supported?', a: 'Designed for Android 6.0 and above, primarily tested on Samsung Galaxy J7 (2015).' },
+          { q: 'Where can I download the latest version?', a: 'From the Releases page of the termux-linux repo on GitHub.' }
+        ]
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('screen-lang').classList.add('hidden');
+      document.getElementById('screen-faq').classList.remove('hidden');
+      document.getElementById('faq-title').innerText = faqData[lang].title;
+      document.getElementById('faq-search').placeholder = faqData[lang].search;
+      document.getElementById('btn-qa').innerText = faqData[lang].qaBtn;
+      document.getElementById('btn-back').innerText = faqData[lang].backBtn;
+      document.getElementById('faq-note').innerText = faqData[lang].note;
+      renderFaq('');
+    }
+
+    function backLang() {
+      document.getElementById('screen-faq').classList.add('hidden');
+      document.getElementById('screen-lang').classList.remove('hidden');
+    }
+
+    function renderFaq(keyword) {
+      var list = document.getElementById('faq-list');
+      list.innerHTML = '';
+      var kw = keyword.toLowerCase();
+      faqData[currentLang].items
+        .filter(function(item) {
+          return item.q.toLowerCase().indexOf(kw) !== -1 || item.a.toLowerCase().indexOf(kw) !== -1;
+        })
+        .forEach(function(item) {
+          var d = document.createElement('details');
+          var s = document.createElement('summary');
+          s.textContent = item.q;
+          var div = document.createElement('div');
+          div.className = 'answer';
+          div.textContent = item.a;
+          d.appendChild(s);
+          d.appendChild(div);
+          list.appendChild(d);
+        });
+    }
+
+    function filterFaq() {
+      renderFaq(document.getElementById('faq-search').value);
+    }
+
+    function openQA() {
+      var url = 'https://github.com/kornengelforwork-alt/termux-linux/issues/new?template=question.md&title=%5BQUESTION%5D%20';
+      if (typeof Android !== 'undefined' && Android.openUrl) {
+        Android.openUrl(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
