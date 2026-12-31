@@ -8,3 +8,6 @@ apt install mc -y
 apt install aapt -y
 apt install sl -y
 apt install apksigner -y
+apt clean
+apt autoremove --purge -y
+
